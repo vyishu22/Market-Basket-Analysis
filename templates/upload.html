@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Upload Data{% endblock %}
+{% block page_title %}Upload Data{% endblock %}
+{% block page_sub %}Import transactions via CSV or manual entry{% endblock %}
+
+{% block content %}
+<div id="alertBox"></div>
+
+<!-- UPLOAD ZONE -->
+<div class="section-header">
+  <div class="section-title">📁 CSV File Upload</div>
+  <div class="section-sub">Drag & drop or click to select a .csv or .txt file</div>
+</div>
+
+<div class="upload-zone" id="dropZone">
+  <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="handleFileSelect(event)"/>
+  <div class="upload-icon">📁</div>
+  <div class="upload-title">Drop your CSV file here</div>
+  <div class="upload-sub">or <span class="upload-link">click to browse</span> — .csv, .txt supported</div>
+  <div id="uploadProgress" style="display:none;margin-top:16px;width:260px">
+    <div class="progress-bar-wrap"><div class="progress-bar" id="uploadBar" style="width:0%"></div></div>
+    <div style="text-align:center;font-size:12px;color:var(--text2);margin-top:6px" id="uploadLabel">Uploading…</div>
+  </div>
+</div>
+
+<!-- MANUAL ENTRY -->
+<div class="card" style="margin-top:24px">
+  <div class="card-title">✏️ Manual Transaction Entry</div>
+  <div class="card-sub">Enter each transaction on a new line. Items separated by commas.</div>
+  <textarea class="form-input" id="manualText" rows="8"
+    placeholder="Milk, Bread, Butter&#10;Beer, Diapers&#10;Milk, Bread&#10;Bread, Butter, Eggs&#10;Milk, Diapers, Beer, Bread"></textarea>
+  <div class="form-row" style="margin-top:14px">
+    <button class="btn btn-primary" onclick="submitManual()">▶ Process Transactions</button>
+    <button class="btn btn-secondary" onclick="loadSample()">📦 Load Sample Data</button>
+    <button class="btn btn-ghost" onclick="clearAll()">🗑 Clear</button>
+  </div>
+</div>
+
+<!-- PREVIEW -->
+<div id="previewSection" style="display:none;margin-top:28px">
+  <div class="divider"></div>
+  <div class="section-title" style="font-size:16px">📋 Dataset Preview</div>
+  <div class="kpi-grid" id="previewKpi" style="margin-top:12px"></div>
+  <div class="table-wrap" id="previewTable" style="margin-top:16px"></div>
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+    <a href="/eda" class="btn btn-primary">📊 View EDA Dashboard →</a>
+    <a href="/rules" class="btn btn-secondary">🔗 Run Association Rules →</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Recommendations{% endblock %}
+{% block page_title %}Recommendations{% endblock %}
+{% block page_sub %}Product suggestion engine — customers who bought this also bought{% endblock %}
+
+{% block content %}
+<div id="alertBox"></div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="card-title">💡 Select an Item</div>
+  <div class="card-sub">Choose a product to discover what customers also purchased</div>
+  <div class="form-row" style="margin-top:14px">
+    <select class="form-input" id="recItemSelect" onchange="getRecommendations()">
+      <option value="">— Choose an item —</option>
+    </select>
+    <button class="btn btn-primary" onclick="getRecommendations()">🔍 Find Associations</button>
+  </div>
+</div>
+
+<div id="loadingWrap" class="loading-wrap" style="display:none">
+  <div class="spinner"></div><span>Finding associations…</span>
+</div>
+
+<div id="recResults"></div>
+
+<!-- HOW IT WORKS -->
+<div class="card" style="margin-top:28px">
+  <div class="card-title">ℹ️ How Recommendations Work</div>
+  <div class="card-sub" style="margin-top:10px;line-height:1.8">
+    The recommendation engine scans all pre-computed association rules where the selected item 
+    appears in the <strong>antecedent</strong>. Results are ranked by <strong>Confidence</strong> 
+    (probability that the consequent item is purchased given the antecedent), then by 
+    <strong>Lift</strong> (how much more likely the pair is compared to random co-occurrence).
+    <br><br>
+    Run <a href="/rules" style="color:var(--accent)">Association Rules</a> first to populate this engine.
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/recommendation.js') }}"></script>
+{% endblock %}

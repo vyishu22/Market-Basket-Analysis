@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block page_title %}Home{% endblock %}
+{% block page_sub %}Market Basket Analysis Platform{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-title">
+      Discover <span class="gradient-text">Hidden Patterns</span><br>in Your Purchase Data
+    </div>
+    <p class="hero-sub">
+      SmartCart Lite applies the <strong>Apriori algorithm</strong> to reveal
+      item associations, frequent itemsets, and actionable product recommendations
+      — powered by Python, Flask, and mlxtend.
+    </p>
+    <div class="hero-actions">
+      <a href="/upload" class="btn btn-primary">📂 Upload Dataset</a>
+      <button class="btn btn-secondary" onclick="loadSampleAndGo()">✨ Use Sample Data</button>
+    </div>
+  </div>
+  <div class="hero-graphic">
+    <canvas id="heroChart" width="320" height="220"></canvas>
+  </div>
+</div>
+
+<!-- KPI STRIP (live if data loaded) -->
+<div class="kpi-grid" id="homeKpi">
+  <div class="kpi-card blue">
+    <div class="kpi-icon">🧾</div>
+    <div class="kpi-label">Total Transactions</div>
+    <div class="kpi-value" id="kpiTxn">—</div>
+  </div>
+  <div class="kpi-card green">
+    <div class="kpi-icon">⭐</div>
+    <div class="kpi-label">Most Frequent Item</div>
+    <div class="kpi-value kpi-sm" id="kpiTop">—</div>
+  </div>
+  <div class="kpi-card purple">
+    <div class="kpi-icon">🛒</div>
+    <div class="kpi-label">Avg Basket Size</div>
+    <div class="kpi-value" id="kpiAvg">—</div>
+  </div>
+  <div class="kpi-card orange">
+    <div class="kpi-icon">🏷️</div>
+    <div class="kpi-label">Unique Items</div>
+    <div class="kpi-value" id="kpiItems">—</div>
+  </div>
+</div>
+
+<!-- FEATURE GRID -->
+<div class="section-header">
+  <div class="section-title">Platform Capabilities</div>
+  <div class="section-sub">Everything you need for end-to-end market basket analysis</div>
+</div>
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-icon">📊</div>
+    <div class="feature-name">Real-time EDA</div>
+    <div class="feature-desc">Instant statistical insights with interactive Chart.js visualizations including bar, pie, histogram and line charts.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🔗</div>
+    <div class="feature-name">Apriori Engine</div>
+    <div class="feature-desc">Generates frequent itemsets and association rules with Support, Confidence &amp; Lift metrics via mlxtend.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">💡</div>
+    <div class="feature-name">Recommendations</div>
+    <div class="feature-desc">"Customers also bought" suggestions driven by the highest-confidence association rules in your dataset.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🎯</div>
+    <div class="feature-name">Interactive Filters</div>
+    <div class="feature-desc">Dynamically adjust min-support, confidence and lift thresholds and re-run the algorithm in real time.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">💠</div>
+    <div class="feature-name">Scatter Analytics</div>
+    <div class="feature-desc">Support × Confidence bubble chart with Lift encoded as bubble size for at-a-glance rule quality assessment.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">⬇️</div>
+    <div class="feature-name">CSV Export</div>
+    <div class="feature-desc">Download association rules and EDA summary as CSV files for offline reporting and further analysis.</div>
+  </div>
+</div>
+
+<!-- INFO CARDS -->
+<div class="info-row">
+  <div class="card">
+    <div class="card-title">📋 Supported Formats</div>
+    <ul class="info-list">
+      <li>CSV files — one transaction per row</li>
+      <li>Items separated by commas</li>
+      <li>Manual multi-line text entry</li>
+      <li>Drag-and-drop upload</li>
+      <li>Max file size: 16 MB</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">⚙️ Algorithm Defaults</div>
+    <ul class="info-list">
+      <li>Method: Apriori (breadth-first)</li>
+      <li>Min Support: 20%</li>
+      <li>Min Confidence: 50%</li>
+      <li>Min Lift: 1.0</li>
+      <li>Max itemset size: 6</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">🐍 Tech Stack</div>
+    <ul class="info-list">
+      <li>Backend: Python Flask</li>
+      <li>Analysis: mlxtend, pandas, numpy</li>
+      <li>Charts: Chart.js 4</li>
+      <li>Fonts: Syne + DM Sans</li>
+      <li>Export: CSV (rules + EDA)</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Pull live stats if data is already loaded
+fetch('/api/status').then(r=>r.json()).then(d=>{
+  if(d.loaded){
+    fetch('/api/eda').then(r=>r.json()).then(e=>{
+      const s=e.stats;
+      document.getElementById('kpiTxn').textContent  = s.total_transactions;
+      document.getElementById('kpiTop').textContent  = s.most_frequent_item;
+      document.getElementById('kpiAvg').textContent  = s.avg_basket_size;
+      document.getElementById('kpiItems').textContent= s.unique_items;
+    });
+  }
+});
+
+// Hero mini bar chart
+const ctx = document.getElementById('heroChart').getContext('2d');
+new Chart(ctx,{
+  type:'bar',
+  data:{
+    labels:['Milk','Bread','Butter','Eggs','Beer','Chips','Diapers'],
+    datasets:[{
+      data:[14,13,9,7,6,5,5],
+      backgroundColor:['#3b82f6cc','#06b6d4cc','#8b5cf6cc','#10b981cc','#f59e0bcc','#ef4444cc','#ec4899cc'],
+      borderWidth:0,borderRadius:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{ticks:{color:'#94a3b8',font:{size:10}},grid:{color:'rgba(255,255,255,.06)'}},
+      y:{ticks:{color:'#94a3b8',font:{size:10}},grid:{color:'rgba(255,255,255,.06)'}}
+    }
+  }
+});
+
+function loadSampleAndGo(){
+  fetch('/api/sample',{method:'POST'})
+    .then(r=>r.json())
+    .then(d=>{ if(d.success) window.location='/eda'; });
+}
+</script>
+{% endblock %}

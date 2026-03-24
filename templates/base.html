@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{% block title %}SmartCart Lite{% endblock %} — Market Basket Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}"/>
+{% block head %}{% endblock %}
+</head>
+<body>
+
+<div class="app">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">🛒</div>
+      <div class="logo-text">
+        SmartCart<span>Lite v1.0</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-label">Navigation</div>
+    <a href="/" class="nav-item {% if request.path=='/' %}active{% endif %}">
+      <span class="icon">🏠</span>Home
+    </a>
+    <a href="/upload" class="nav-item {% if request.path=='/upload' %}active{% endif %}">
+      <span class="icon">📂</span>Upload Data
+    </a>
+
+    <div class="nav-label">Analytics</div>
+    <a href="/eda" class="nav-item {% if request.path=='/eda' %}active{% endif %}">
+      <span class="icon">📊</span>EDA Dashboard
+    </a>
+    <a href="/rules" class="nav-item {% if request.path=='/rules' %}active{% endif %}">
+      <span class="icon">🔗</span>Association Rules
+    </a>
+    <a href="/recommendations" class="nav-item {% if request.path=='/recommendations' %}active{% endif %}">
+      <span class="icon">💡</span>Recommendations
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+      <span>🎨</span><span>Theme</span>
+      <div class="toggle-knob" id="themeKnob"></div>
+    </button>
+    <div class="sidebar-version">Flask + mlxtend + Chart.js</div>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()">☰</button>
+      <div>
+        <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+        <div class="topbar-sub">{% block page_sub %}SmartCart Lite{% endblock %}</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="dataStatusBadge" class="badge badge-offline">● No Data</div>
+      <div id="rulesBadge" class="badge badge-rules" style="display:none">🔗 Rules Ready</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+</div><!-- /.main -->
+</div><!-- /.app -->
+
+<!-- Mobile overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

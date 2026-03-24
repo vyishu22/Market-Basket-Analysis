@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════
+   responsive.css — Mobile-first breakpoints
+═══════════════════════════════════════════════════════════ */
+
+/* ── TABLET (≤ 1024px) ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero { flex-direction: column; }
+  .hero-graphic { display: none; }
+  .hero-title { font-size: 26px; }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+
+/* ── MOBILE (≤ 768px) ────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Sidebar: off-canvas slide-in */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    transform: translateX(-100%);
+    z-index: 200;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.visible { display: block; }
+
+  .mobile-menu-btn { display: flex !important; }
+
+  /* Main */
+  .content { padding: 16px; }
+  .topbar  { padding: 12px 16px; }
+
+  /* KPI */
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .kpi-value { font-size: 22px; }
+
+  /* Hero */
+  .hero { padding: 24px; }
+  .hero-title { font-size: 22px; }
+  .hero-sub   { font-size: 14px; }
+
+  /* Features */
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Filter */
+  .filter-grid { flex-direction: column; gap: 14px; }
+  .filter-group { min-width: unset; width: 100%; }
+
+  /* Tables */
+  .table-wrap { font-size: 12px; }
+  th, td { padding: 8px 10px; }
+
+  /* Forms */
+  .form-row { flex-direction: column; }
+  .form-row .btn { width: 100%; justify-content: center; }
+
+  /* Rec grid */
+  .rec-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Charts */
+  .chart-grid { grid-template-columns: 1fr; }
+  .chart-wrap { height: 200px; }
+}
+
+/* ── SMALL MOBILE (≤ 480px) ──────────────────────────────── */
+@media (max-width: 480px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-value { font-size: 20px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .info-row { grid-template-columns: 1fr; }
+  .rec-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-title { font-size: 20px; }
+  .topbar-title { font-size: 16px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Association Rules{% endblock %}
+{% block page_title %}Association Rules{% endblock %}
+{% block page_sub %}Apriori algorithm — frequent itemsets & association rules{% endblock %}
+
+{% block content %}
+<div id="alertBox"></div>
+
+<!-- FILTER PANEL -->
+<div class="filter-panel">
+  <div class="filter-title">⚙️ Apriori Parameters</div>
+  <div class="filter-grid">
+    <div class="filter-group">
+      <label class="filter-label">Min Support</label>
+      <input type="range" class="range-input" id="minSupport" min="5" max="80" value="20" oninput="updateSliders()"/>
+      <div class="range-val" id="minSupportVal">0.20</div>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label">Min Confidence</label>
+      <input type="range" class="range-input" id="minConfidence" min="10" max="100" value="50" oninput="updateSliders()"/>
+      <div class="range-val" id="minConfidenceVal">0.50</div>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label">Min Lift</label>
+      <input type="range" class="range-input" id="minLift" min="100" max="500" value="100" oninput="updateSliders()"/>
+      <div class="range-val" id="minLiftVal">1.00</div>
+    </div>
+    <div class="filter-actions">
+      <button class="btn btn-primary" onclick="runApriori()">▶ Run Analysis</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loadingWrap" class="loading-wrap" style="display:none">
+  <div class="spinner"></div><span>Running Apriori algorithm…</span>
+</div>
+
+<!-- SUMMARY ROW -->
+<div class="kpi-grid kpi-mini" id="rulesSummary" style="display:none">
+  <div class="kpi-card blue"><div class="kpi-label">Transactions</div><div class="kpi-value" id="sumTxn">—</div></div>
+  <div class="kpi-card green"><div class="kpi-label">Frequent Itemsets</div><div class="kpi-value" id="sumItemsets">—</div></div>
+  <div class="kpi-card purple"><div class="kpi-label">Association Rules</div><div class="kpi-value" id="sumRules">—</div></div>
+</div>
+
+<!-- SCATTER PLOT -->
+<div class="card scatter-card" id="scatterCard" style="display:none;margin-bottom:20px">
+  <div class="chart-header">
+    <div class="chart-title">💠 Support × Confidence × Lift</div>
+    <span class="chart-badge">Bubble Chart</span>
+  </div>
+  <div style="height:320px"><canvas id="chartScatter"></canvas></div>
+  <div class="chart-hint">X = Support &nbsp;|&nbsp; Y = Confidence &nbsp;|&nbsp; Bubble size = Lift</div>
+</div>
+
+<!-- FREQUENT ITEMSETS -->
+<div class="card" style="margin-bottom:16px" id="itemsetsCard" style="display:none">
+  <div class="card-title">
+    📦 Frequent Itemsets
+    <span class="chart-badge" id="itemsetCount" style="margin-left:8px">0</span>
+  </div>
+  <div class="table-wrap" id="itemsetsTable" style="margin-top:14px"></div>
+</div>
+
+<!-- RULES TABLE -->
+<div class="card" id="rulesCard" style="display:none">
+  <div class="card-title">
+    🔗 Association Rules
+    <span class="chart-badge" id="rulesCount" style="margin-left:8px">0</span>
+  </div>
+  <div class="table-wrap" id="rulesTable" style="margin-top:14px"></div>
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+    <a href="/api/export/rules" class="btn btn-secondary">⬇ Export Rules CSV</a>
+    <a href="/recommendations" class="btn btn-primary">💡 Recommendations →</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rules.js') }}"></script>
+{% endblock %}

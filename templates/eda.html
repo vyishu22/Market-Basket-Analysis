@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}EDA Dashboard{% endblock %}
+{% block page_title %}EDA Dashboard{% endblock %}
+{% block page_sub %}Exploratory Data Analysis — statistical insights{% endblock %}
+
+{% block content %}
+<div id="alertBox"></div>
+<div id="loadingWrap" class="loading-wrap" style="display:none">
+  <div class="spinner"></div><span>Computing analysis…</span>
+</div>
+
+<!-- KPI CARDS -->
+<div class="kpi-grid" id="kpiGrid"></div>
+
+<!-- CHARTS ROW 1 -->
+<div class="chart-grid" id="chartGrid1">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">🏆 Top Selling Items</div>
+      <span class="chart-badge">Bar Chart</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chartTopItems"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">🥧 Item Contribution</div>
+      <span class="chart-badge">Doughnut</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chartPie"></canvas></div>
+  </div>
+</div>
+
+<!-- CHARTS ROW 2 -->
+<div class="chart-grid">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">📦 Basket Size Distribution</div>
+      <span class="chart-badge">Histogram</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chartBasket"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">📈 Item Frequency Trend</div>
+      <span class="chart-badge">Line Chart</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+  </div>
+</div>
+
+<!-- HEATMAP -->
+<div class="card" style="margin-bottom:24px">
+  <div class="card-title">🔥 Item Co-occurrence Heatmap</div>
+  <div class="card-sub" style="margin-bottom:14px">How often pairs of items appear together (top 10 items)</div>
+  <div class="heatmap-wrap" id="heatmapWrap"></div>
+</div>
+
+<!-- EXPORT -->
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+  <a href="/api/export/eda" class="btn btn-secondary">⬇ Export EDA Summary CSV</a>
+  <a href="/rules" class="btn btn-primary">🔗 Run Association Rules →</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/eda.js') }}"></script>
+{% endblock %}
